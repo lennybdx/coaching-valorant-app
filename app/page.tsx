@@ -35,11 +35,11 @@ export default function HomePage() {
         <section className="page py-12 sm:py-16">
           <h2 className="title text-3xl">Pick a map</h2>
           <p className="mt-2 text-soft">Its strats, compos and match notes open side by side.</p>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {MAPS.map((m, i) => (
-              <li key={m.slug} className={i === 0 ? 'max-sm:col-span-2' : ''}>
-                <Link href={`/strategies/${m.slug}`} className="group relative flex h-28 items-end overflow-hidden rounded-panel p-3.5 sm:h-36 lg:h-52">
-                  <Image src={mapSplash(m.name)!} alt="" fill sizes="(min-width: 1024px) 400px, 50vw" className="object-cover brightness-[.6] transition-[filter,transform] duration-300 group-hover:brightness-[.85] motion-safe:group-hover:scale-[1.04]" />
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
+            {MAPS.map(m => (
+              <li key={m.slug}>
+                <Link href={`/strategies/${m.slug}`} className="group relative flex h-28 items-end overflow-hidden rounded-panel p-3.5 sm:h-36 lg:h-44">
+                  <Image src={mapSplash(m.name)!} alt="" fill sizes="(min-width: 640px) 330px, 50vw" className="object-cover brightness-[.6] transition-[filter,transform] duration-300 group-hover:brightness-[.85] motion-safe:group-hover:scale-[1.04]" />
                   <span className="title relative text-xl leading-none">{m.name}</span>
                 </Link>
               </li>

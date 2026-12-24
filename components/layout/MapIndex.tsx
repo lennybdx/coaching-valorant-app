@@ -25,14 +25,14 @@ function MapIndexView({ base, title, intro, status, describe }: ViewProps) {
       <p className="mt-3 text-[17px] text-soft">{intro}</p>
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
         {MAPS.map((map, i) => (
-          <li key={map.slug} className={i === 0 ? 'col-span-2' : ''}>
+          <li key={map.slug} className={i === 0 ? 'md:max-xl:col-span-2' : ''}>
             <Link href={`${base}/${map.slug}`} className="group relative flex h-40 flex-col justify-end overflow-hidden rounded-panel p-4 sm:h-52 sm:p-5">
               <Image
                 src={mapSplash(map.name)!}
                 alt=""
                 fill
                 priority={i < 4}
-                sizes={i === 0 ? '(min-width: 1280px) 660px, 100vw' : '(min-width: 1280px) 330px, (min-width: 768px) 33vw, 50vw'}
+                sizes={i === 0 ? '(min-width: 1280px) 330px, (min-width: 768px) 66vw, 50vw' : '(min-width: 1280px) 330px, (min-width: 768px) 33vw, 50vw'}
                 className="object-cover brightness-[.58] transition-[filter,transform] duration-300 group-hover:brightness-[.78] motion-safe:group-hover:scale-[1.03]"
               />
               <span className="title relative text-2xl leading-none sm:text-3xl">{map.name}</span>
