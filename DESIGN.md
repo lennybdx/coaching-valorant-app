@@ -28,6 +28,7 @@ A side or a result is always written as a word too. Colour alone never carries m
 - Then `TeamDesk` (last match, newest strat, best time to play, or the team code), `AboutEden` (built like the first screen: one agent on a map, results under it, then the method), `LearnBand`.
 - The slanted cut comes from the V of the logo (`.slant`): logo, active section, map strip. Nowhere else.
 - In the top bar, Strategies, Compos, Match notes and Fundamentals open a panel on hover or with its arrow: maps or topics (`NavPanel`). Its link always works in one click. The bar height is the `--nav` variable; use it for anything sticky.
+- On phones the bar holds the logo, the team and the menu button only. Search and coach mode are buttons in the menu.
 
 ## Shape and motion
 - Radius 16 for panels, 10 for controls, 7 for chips. Borders separate, no card shadows.

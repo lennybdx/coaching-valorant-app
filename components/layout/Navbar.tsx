@@ -26,7 +26,7 @@ function Logo() {
       <span className="slant grid h-9 w-[52px] place-items-center bg-brand transition-colors duration-150 group-hover:bg-ink xl:h-11 xl:w-16">
         <svg viewBox="14 18 72 66" className="h-[18px] w-auto xl:h-[22px]" aria-hidden><path d="M14 18h26l10 42 10-42h26L50 84Z" fill="#15171A" /></svg>
       </span>
-      <span className="poster text-[26px] leading-none max-[359px]:hidden xl:text-[30px]">Eden1 <span className="text-soft max-[430px]:hidden xl:hidden 2xl:inline">Coaching</span></span>
+      <span className="poster text-[26px] leading-none max-[359px]:hidden xl:text-[30px]">Eden1 <span className="text-soft max-[479px]:hidden xl:hidden 2xl:inline">Coaching</span></span>
     </Link>
   );
 }
@@ -139,7 +139,7 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2" onPointerEnter={e => { if (e.pointerType === 'mouse') later(null, 120); }}>
-          <button type="button" onClick={() => setSearch(true)} aria-label="Search" title="Search ( / )" className="btn btn-icon btn-ghost xl:size-11">
+          <button type="button" onClick={() => setSearch(true)} aria-label="Search" title="Search ( / )" className="btn btn-icon btn-ghost max-sm:hidden xl:size-11">
             <Search size={20} aria-hidden />
           </button>
           <button
@@ -189,13 +189,18 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => { setMenu(false); if (coach.on) coach.leave(); else coach.request(); }}
-            className="btn btn-md btn-secondary mt-4 w-full sm:hidden"
-          >
-            <CoachIcon size={18} aria-hidden /> {coachLabel}
-          </button>
+          <div className="mt-4 grid gap-2.5 sm:hidden">
+            <button type="button" onClick={() => { setMenu(false); setSearch(true); }} className="btn btn-md btn-secondary w-full">
+              <Search size={18} aria-hidden /> Search
+            </button>
+            <button
+              type="button"
+              onClick={() => { setMenu(false); if (coach.on) coach.leave(); else coach.request(); }}
+              className="btn btn-md btn-secondary w-full"
+            >
+              <CoachIcon size={18} aria-hidden /> {coachLabel}
+            </button>
+          </div>
         </nav>
       )}
 
