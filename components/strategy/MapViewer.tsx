@@ -49,7 +49,7 @@ export default function MapViewer({ map, name, shapes }: { map: ValorantMap; nam
 
   return (
     <div className="overflow-hidden rounded-panel border border-line bg-panel">
-      <div ref={frame} className="aspect-square max-h-[calc(100dvh-170px)] w-full bg-panel p-2 sm:p-3">
+      <div ref={frame} className="aspect-square max-h-[calc(100dvh-var(--nav)-110px)] w-full bg-panel p-2 sm:p-3">
         <MapCanvas ref={stage} map={map} shapes={onStep(shapes, step)} callouts={callouts} />
       </div>
       <div className="flex flex-wrap items-center gap-2 border-t border-line p-2.5">

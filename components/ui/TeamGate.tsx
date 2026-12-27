@@ -16,7 +16,7 @@ export function TeamGate({ children }: { children: React.ReactNode }) {
   if (team) return <Fragment key={team}>{children}</Fragment>;
 
   return (
-    <main className="page grid min-h-[calc(100dvh-60px)] place-items-center py-10">
+    <main className="page grid min-h-[calc(100dvh-var(--nav))] place-items-center py-10">
       <div className="w-full max-w-md">
         <LockKeyhole size={28} className="mb-5 text-brand" aria-hidden />
         <h1 className="title text-3xl">Team space</h1>

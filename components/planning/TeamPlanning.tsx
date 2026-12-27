@@ -7,30 +7,9 @@ import { useCoach } from '@/components/ui/CoachMode';
 import { Confirm } from '@/components/ui/Confirm';
 import { Empty, LoadError, Skeletons } from '@/components/ui/States';
 import { useToast } from '@/components/ui/Toast';
+import { bestTimes } from '@/lib/best-times';
 import { hour, plural } from '@/lib/format';
-import { DAYS, HOURS, useAvailability, type AllAvailability } from '@/lib/hooks/useAvailability';
-
-interface Window { day: string; from: number; to: number; names: string[] }
-
-/** Longest stretches with the most players online. */
-function bestTimes(all: AllAvailability): { count: number; windows: Window[] } {
-  const players = Object.keys(all);
-  const at = (day: string, h: number) => players.filter(p => all[p][day]?.includes(h));
-  const count = Math.max(0, ...DAYS.flatMap(d => HOURS.map(h => at(d, h).length)));
-  if (!count) return { count, windows: [] };
-
-  const windows: Window[] = [];
-  for (const day of DAYS) {
-    let open: Window | null = null;
-    for (const h of HOURS) {
-      const names = at(day, h);
-      if (names.length === count && open && open.names.join() === names.join()) open.to = h + 1;
-      else if (names.length === count) { open = { day, from: h, to: h + 1, names }; windows.push(open); }
-      else open = null;
-    }
-  }
-  return { count, windows: windows.sort((a, b) => (b.to - b.from) - (a.to - a.from)).slice(0, 5) };
-}
+import { DAYS, HOURS, useAvailability } from '@/lib/hooks/useAvailability';
 
 // One green ramp. It skips the middle tones, where neither light nor dark digits would read well.
 function cellStyle(ratio: number): React.CSSProperties | undefined {

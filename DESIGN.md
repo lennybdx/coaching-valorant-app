@@ -20,11 +20,18 @@ A side or a result is always written as a word too. Colour alone never carries m
 
 ## Type
 - **Archivo**, slightly condensed: titles, map names, scores, round numbers.
+- **Archivo, very condensed, extra bold, capitals** (`.poster`): the home page, the top bar and team names. Large sizes only, never for reading text.
 - **Hanken Grotesk**: everything that is read. 16px body, 14px minimum for useful text, sentence case.
+
+## Home page and top bar
+- First screen (`MapHero`): the name of the hub in poster type, five agents standing on the chosen map, and the 13 maps under them. Choosing a map changes the scene and the links. When the team has a compo on that map, its own agents stand there. On phones the picture sits above the text, never under it.
+- Then `TeamDesk` (last match, newest strat, best time to play, or the team code), `OpponentBoard` (their weak spots on the minimap), `LearnBand`, `AboutEden`.
+- The slanted cut comes from the V of the logo (`.slant`): logo, active section, map strip. Nowhere else.
+- In the top bar, a section opens a panel on hover or with its arrow: maps, opponents or topics (`NavPanel`). Its link always works in one click. The bar height is the `--nav` variable; use it for anything sticky.
 
 ## Shape and motion
 - Radius 16 for panels, 10 for controls, 7 for chips. Borders separate, no card shadows.
-- Motion is feedback only (100 to 180 ms) and is off with `prefers-reduced-motion`.
+- Motion is feedback only (100 to 180 ms), except the agents and the landscape when the map changes on the home page (300 to 500 ms). It is off with `prefers-reduced-motion`.
 
 ## Do not bring back
 Monospace labels, `// comment` kickers, letter-spaced capitals, coloured bars on card edges, emoji icons, neon yellow, outline text.

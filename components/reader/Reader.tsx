@@ -36,7 +36,7 @@ export function Reader({ sections, children }: { sections: readonly ReaderSectio
 
   return (
     <div className="page grid grid-cols-[minmax(0,1fr)] gap-x-12 pb-20 lg:grid-cols-[232px_minmax(0,1fr)]">
-      <nav aria-label="On this page" className="sticky top-nav z-30 -mx-4 border-b border-line bg-ground sm:-mx-6 lg:top-[84px] lg:mx-0 lg:max-h-[calc(100dvh-100px)] lg:self-start lg:overflow-y-auto lg:border-0 lg:pt-2">
+      <nav aria-label="On this page" className="sticky top-nav z-30 -mx-4 border-b border-line bg-ground sm:-mx-6 lg:top-[calc(var(--nav)+24px)] lg:mx-0 lg:max-h-[calc(100dvh-var(--nav)-40px)] lg:self-start lg:overflow-y-auto lg:border-0 lg:pt-2">
         <ul ref={bar} className="relative flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:gap-0.5 lg:px-0 lg:py-0">
           {sections.map(s => {
             const current = s.id === active;

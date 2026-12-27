@@ -1,73 +1,47 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { AboutEden } from '@/components/home/AboutEden';
-import { antiStrats } from '@/lib/data/anti-strats';
-import { FUNDAMENTALS } from '@/lib/data/fundamentals-nav';
-import { mapSplash } from '@/lib/data/map-art';
-import { MAPS, MAP_GRID, mapSpan } from '@/lib/data/maps';
-import { teamReviews } from '@/lib/data/vod-reviews';
-import { plural } from '@/lib/format';
+import { LearnBand } from '@/components/home/LearnBand';
+import { MapHero } from '@/components/home/MapHero';
+import { OpponentBoard } from '@/components/home/OpponentBoard';
+import { TeamDesk } from '@/components/home/TeamDesk';
+import { antiStrats, opponentFiles } from '@/lib/data/anti-strats';
 import { NAV } from '@/lib/nav';
 
-const COUNTS: Record<string, string> = {
-  '/anti-strats': plural(antiStrats.length, 'file'),
-  '/vod-reviews': plural(teamReviews.length, 'debrief'),
-  '/fundamentals': plural(FUNDAMENTALS.length, 'topic'),
-};
+const FILES = antiStrats.map(a => ({ slug: a.slug, opponent: a.opponent ?? 'Other', map: a.map, open: a.flaws.open, lines: a.flaws.lines }));
+
+const FOOTER = [
+  { title: 'Team space', links: NAV.slice(0, 4) },
+  { title: 'Prepare', links: NAV.slice(4) },
+];
 
 export default function HomePage() {
   return (
     <>
       <main id="content">
-        <section className="relative isolate flex min-h-[440px] items-end overflow-hidden sm:min-h-[520px]">
-          <Image src={mapSplash('ascent')!} alt="" fill priority sizes="100vw" className="-z-10 object-cover brightness-[.45]" />
-          <div className="page pb-10 pt-24 sm:pb-14">
-            <h1 className="title max-w-[14ch] text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">Eden1 Coaching Hub</h1>
-            <p className="mt-4 max-w-[46ch] text-lg font-medium text-ink">Strats, compos, anti-strats and debriefs. All the team&apos;s work in one place.</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/strategies" className="btn btn-md btn-primary">Open the strat book</Link>
-              <Link href="/anti-strats" className="btn btn-md btn-secondary">Prepare an opponent</Link>
-              <a href="#eden1" className="btn btn-md btn-ghost !text-ink">Who is Eden1?</a>
-            </div>
-          </div>
-        </section>
-
-        <section className="page py-12 sm:py-16">
-          <h2 className="title text-3xl">Pick a map</h2>
-          <p className="mt-2 text-soft">Its strats, compos and match notes open side by side.</p>
-          <ul className={`mt-6 ${MAP_GRID}`}>
-            {MAPS.map((m, i) => (
-              <li key={m.slug} className={mapSpan(i)}>
-                <Link href={`/strategies/${m.slug}`} className="group relative flex h-28 items-end overflow-hidden rounded-panel p-3.5 sm:h-36 lg:h-44">
-                  <Image src={mapSplash(m.name)!} alt="" fill sizes={i < 2 ? '(min-width: 1280px) 520px, 100vw' : '(min-width: 1280px) 260px, (min-width: 768px) 33vw, 50vw'} className="object-cover brightness-[.6] transition-[filter,transform] duration-300 group-hover:brightness-[.85] motion-safe:group-hover:scale-[1.04]" />
-                  <span className="title relative text-xl leading-none">{m.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="page pb-14 sm:pb-20">
-          <h2 className="title text-3xl">Everything in the hub</h2>
-          <ul className="mt-5 grid border-t border-line md:grid-cols-2 md:gap-x-12">
-            {NAV.map(({ href, label, hint, icon: Icon }) => (
-              <li key={href} className="border-b border-line">
-                <Link href={href} className="group flex min-h-[76px] items-center gap-4 py-3">
-                  <Icon size={22} className="shrink-0 text-muted transition-colors duration-150 group-hover:text-brand" aria-hidden />
-                  <span className="min-w-0 flex-1">
-                    <span className="title block text-lg leading-tight">{label}</span>
-                    <span className="block text-[15px] text-muted">{hint}</span>
-                  </span>
-                  {COUNTS[href] && <span className="shrink-0 text-[15px] text-soft">{COUNTS[href]}</span>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-
+        <MapHero opponents={opponentFiles} />
+        <TeamDesk />
+        <OpponentBoard files={FILES} />
+        <LearnBand />
         <AboutEden />
       </main>
-      <footer className="page py-7 text-[15px] text-muted">Eden1 Coaching Hub, by Eden1</footer>
+      <footer className="border-t border-line">
+        <div className="page grid grid-cols-2 gap-x-8 gap-y-10 py-12 sm:py-16 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+          <p className="poster col-span-2 text-[44px] sm:text-[56px] lg:col-span-1">Eden1 <br />Coaching Hub</p>
+          {FOOTER.map(c => (
+            <nav key={c.title} aria-label={c.title}>
+              <p className="poster mb-2 text-2xl text-brand">{c.title}</p>
+              <ul>{c.links.map(l => <li key={l.href}><Link href={l.href} className="flex min-h-11 items-center text-soft hover:text-ink">{l.label}</Link></li>)}</ul>
+            </nav>
+          ))}
+          <nav aria-label="Eden1">
+            <p className="poster mb-2 text-2xl text-brand">Eden1</p>
+            <ul>
+              <li><a href="https://x.com/Edenn_FPS" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center text-soft hover:text-ink">X</a></li>
+              <li><a href="https://www.vlr.gg/player/4604/eden1" target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center text-soft hover:text-ink">VLR.gg profile</a></li>
+            </ul>
+          </nav>
+        </div>
+      </footer>
     </>
   );
 }

@@ -3,9 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  :root { --nav: 60px; }
+  @media (min-width: 1280px) { :root { --nav: 72px; } }
   html {
     color-scheme: dark;
-    scroll-padding-top: 84px;
+    scroll-padding-top: calc(var(--nav) + 24px);
     -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -30,6 +32,11 @@
   /* Titles, map names and scores: Archivo, slightly condensed. */
   .title { @apply font-display font-bold tracking-[-0.012em]; font-stretch: 88%; }
   .score { @apply font-display font-bold tabular-nums; font-stretch: 80%; }
+
+  /* The big voice: home page, navigation and team names. Never for reading text. */
+  .poster { @apply font-display font-extrabold uppercase leading-[.86] tracking-[-0.01em]; font-stretch: 70%; }
+  /* The slant of the V in the logo. Put it on an inner element: it would cut the focus outline. */
+  .slant { --cut: 12px; clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
 
   .page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
 

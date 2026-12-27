@@ -148,12 +148,14 @@ function WeekEditor({ name, saved, onSave, onSwitch }: EditorProps) {
     setBusy(true);
     try {
       await onSave(Object.fromEntries(Object.entries(slots).filter(([, list]) => list.length)));
-      toast('Availability saved');
     } catch {
       toast('Not saved. Check your connection and try again.', 'error');
-    } finally {
       setBusy(false);
+      return;
     }
+    // Straight to the team week, where the new hours are now counted. The button stays busy until then.
+    toast('Availability saved');
+    router.push('/planning');
   }
 
   return (
@@ -207,7 +209,7 @@ function WeekEditor({ name, saved, onSave, onSwitch }: EditorProps) {
       <div className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center gap-3 border-t border-line bg-ground px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
         <p className="mr-auto min-w-0 text-[15px] leading-tight text-soft">{plural(total, 'hour')}{dirty && <span className="block text-warn sm:ml-3 sm:inline">Not saved yet</span>}</p>
         <button type="button" onClick={() => setSlots({})} disabled={!total} className="btn btn-md btn-ghost">Clear</button>
-        <button type="button" onClick={save} disabled={busy || !dirty} className="btn btn-md btn-primary min-w-[96px]">{busy ? 'Saving' : dirty ? 'Save' : 'Saved'}</button>
+        <button type="button" onClick={dirty ? save : () => router.push('/planning')} disabled={busy} className="btn btn-md btn-primary min-w-[96px]">{busy ? 'Saving' : dirty ? 'Save' : 'See planning'}</button>
       </div>
 
       {guard.dialog}

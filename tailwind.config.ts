@@ -30,13 +30,15 @@ const config: Config = {
       },
       borderRadius: { chip: "7px", ctl: "10px", panel: "16px" },
       maxWidth: { page: "1360px", read: "68ch" },
-      height: { nav: "60px" },
-      spacing: { nav: "60px" },
+      height: { nav: "var(--nav)" },
+      spacing: { nav: "var(--nav)" },
       keyframes: {
         pop: { from: { opacity: "0", transform: "translateY(6px) scale(.985)" }, to: { opacity: "1", transform: "none" } },
+        drop: { from: { opacity: "0", transform: "translateY(-8px)" }, to: { opacity: "1", transform: "none" } },
+        step: { from: { transform: "translateX(28px)" }, to: { transform: "none" } },
         nudge: { "0%,100%": { transform: "none" }, "25%": { transform: "translateX(-6px)" }, "75%": { transform: "translateX(6px)" } },
       },
-      animation: { pop: "pop .18s cubic-bezier(.2,.8,.3,1)", nudge: "nudge .14s linear 2" },
+      animation: { pop: "pop .18s cubic-bezier(.2,.8,.3,1)", nudge: "nudge .14s linear 2", drop: "drop .16s cubic-bezier(.2,.8,.3,1)", step: "step .45s cubic-bezier(.2,.8,.2,1)" },
     },
   },
   plugins: [

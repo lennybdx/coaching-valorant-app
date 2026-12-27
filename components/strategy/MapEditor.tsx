@@ -402,7 +402,7 @@ export default function MapEditor({ map, backHref, backLabel, draftKey, initial 
   );
 
   return (
-    <main id="content" className="flex flex-col lg:h-[calc(100dvh-61px)]">
+    <main id="content" className="flex flex-col lg:h-[calc(100dvh-var(--nav)-1px)]">
       <h1 className="sr-only">{initial.name ? `Edit ${initial.name}` : `New strat on ${map.name}`}</h1>
 
       {/* ── Name and save ── */}

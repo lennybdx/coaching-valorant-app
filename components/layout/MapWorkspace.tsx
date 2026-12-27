@@ -39,7 +39,7 @@ export function MapWorkspace({ map, base, title, summary, action, panel, childre
 
   return (
     <div className="mx-auto grid w-full max-w-[1520px] gap-x-8 gap-y-6 px-4 py-5 sm:px-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:px-8 lg:py-7">
-      <aside aria-label={`${map.name} workspace`} className="flex min-w-0 flex-col gap-3 lg:sticky lg:gap-5 lg:top-[88px] lg:max-h-[calc(100dvh-108px)] lg:self-start lg:overflow-y-auto">
+      <aside aria-label={`${map.name} workspace`} className="flex min-w-0 flex-col gap-3 lg:sticky lg:gap-5 lg:top-[calc(var(--nav)+28px)] lg:max-h-[calc(100dvh-var(--nav)-48px)] lg:self-start lg:overflow-y-auto">
         {picking ? (
           <div className="rounded-panel border border-line bg-panel p-3">
             <div className="mb-2 flex items-center justify-between pl-1">

@@ -26,7 +26,7 @@ export function TopicReader({ topics }: { topics: Record<TopicId, React.ReactNod
       setIndex(i);
       // Once the topic is on screen: the browser cannot scroll to a hidden one by itself.
       if (scroll) requestAnimationFrame(() => {
-        const y = (top.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 61;
+        const y = (top.current?.getBoundingClientRect().top ?? 0) + window.scrollY - (document.querySelector('header')?.offsetHeight ?? 61);
         window.scrollTo({ top: y, behavior: 'instant' });
       });
     };
@@ -56,7 +56,7 @@ export function TopicReader({ topics }: { topics: Record<TopicId, React.ReactNod
     <div ref={top} className="page grid grid-cols-[minmax(0,1fr)] gap-x-14 pb-20 lg:grid-cols-[232px_minmax(0,1fr)]">
       <noscript><style>{'[data-topic][hidden]{display:block!important}'}</style></noscript>
 
-      <nav aria-label="Topics" className="sticky top-nav z-30 -mx-4 border-b border-line bg-ground sm:-mx-6 lg:top-[84px] lg:mx-0 lg:max-h-[calc(100dvh-100px)] lg:self-start lg:overflow-y-auto lg:border-0 lg:pb-4">
+      <nav aria-label="Topics" className="sticky top-nav z-30 -mx-4 border-b border-line bg-ground sm:-mx-6 lg:top-[calc(var(--nav)+24px)] lg:mx-0 lg:max-h-[calc(100dvh-var(--nav)-40px)] lg:self-start lg:overflow-y-auto lg:border-0 lg:pb-4">
         <p className="mb-4 hidden text-[15px] text-muted lg:block" aria-live="polite">{read.length === FUNDAMENTALS.length ? 'All topics read' : `${read.length} of ${FUNDAMENTALS.length} topics read`}</p>
         <div ref={bar} className="relative flex gap-1 overflow-x-auto px-4 py-2 [scrollbar-width:none] sm:px-6 lg:flex-col lg:gap-5 lg:px-0 lg:py-0">
           {GROUPS.map(group => (

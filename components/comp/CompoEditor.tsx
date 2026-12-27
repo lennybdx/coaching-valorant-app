@@ -69,7 +69,7 @@ export default function CompoEditor({ title, backHref, backLabel, initialName = 
 
       <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-8">
         {/* ── The five ── */}
-        <section className="lg:sticky lg:top-[88px] lg:self-start">
+        <section className="lg:sticky lg:top-[calc(var(--nav)+28px)] lg:self-start">
           <label className="block">
             <span className="mb-1.5 block text-[15px] font-semibold text-soft">Name</span>
             <input

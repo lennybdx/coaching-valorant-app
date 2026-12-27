@@ -50,10 +50,10 @@ export function TeamSwitch() {
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)} disabled={busy} className="btn btn-sm btn-secondary">
-        <ArrowLeftRight size={16} className="text-muted" aria-hidden />
+      <button type="button" onClick={() => setOpen(true)} disabled={busy} className={`btn h-9 px-3 coarse:h-11 xl:h-11 xl:px-4 ${active ? 'btn-secondary' : 'btn-primary'}`}>
         <span className="sr-only">Change team{active && ', now '}</span>
-        {active ? teamName(active) : <span aria-hidden>Team</span>}
+        {active ? <span className="poster text-xl leading-none">{teamName(active)}</span> : <span aria-hidden className="poster text-lg leading-none">Team code</span>}
+        {active && <ArrowLeftRight size={16} className="text-muted" aria-hidden />}
       </button>
 
       <Dialog open={open} onClose={close} title="Change team">

@@ -20,7 +20,7 @@ import { clearDraft, type StratDraft } from './draft';
 import { castOf } from './shapes';
 
 const Loading = () => <div className="page py-6"><Skeletons count={1} className="h-[70dvh]" /></div>;
-const MapViewer = dynamic(() => import('./MapViewer'), { ssr: false, loading: () => <Skeletons count={1} className="aspect-square max-h-[calc(100dvh-120px)] w-full" /> });
+const MapViewer = dynamic(() => import('./MapViewer'), { ssr: false, loading: () => <Skeletons count={1} className="aspect-square max-h-[calc(100dvh-var(--nav)-60px)] w-full" /> });
 const MapEditor = dynamic(() => import('./MapEditor'), { ssr: false, loading: Loading });
 
 const NotFound = ({ map }: { map: ValorantMap }) => (

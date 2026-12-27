@@ -1163,6 +1163,12 @@ export function lineupOf(strat: AntiStrat): string[] {
   return Array.from(count.keys()).sort((a, b) => count.get(b)! - count.get(a)!).slice(0, 5);
 }
 
+/** Every opponent studied, with the maps we have on them. */
+export const opponentFiles = Array.from(new Set(antiStrats.map((a) => a.opponent ?? "Other"))).map((name) => ({
+  name,
+  files: antiStrats.filter((a) => (a.opponent ?? "Other") === name).map((a) => ({ slug: a.slug, map: a.map })),
+}));
+
 export function getAntiStrat(slug: string): AntiStrat | undefined {
   return antiStrats.find((a) => a.slug === slug);
 }
