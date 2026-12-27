@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, LockKeyhole, LockKeyholeOpen, Menu, Search, X } from 'lucide-react';
-import { NavPanel, hasPanel, type NavOpponent } from '@/components/layout/NavPanel';
+import { NavPanel, hasPanel } from '@/components/layout/NavPanel';
 import { TeamSwitch } from '@/components/layout/TeamSwitch';
 import { useCoach } from '@/components/ui/CoachMode';
 import { mapSplash } from '@/lib/data/map-art';
@@ -31,7 +31,7 @@ function Logo() {
   );
 }
 
-export function Navbar({ opponents }: { opponents: NavOpponent[] }) {
+export function Navbar() {
   const pathname = usePathname();
   const coach = useCoach();
   const [menu, setMenu] = useState(false);
@@ -168,7 +168,7 @@ export function Navbar({ opponents }: { opponents: NavOpponent[] }) {
 
       {opened && (
         <div id="nav-panel" onPointerEnter={() => clearTimeout(timer.current)} onClick={e => { if ((e.target as HTMLElement).closest('a')) now(null); }} className="absolute inset-x-0 top-full hidden border-y border-line bg-panel shadow-[0_24px_48px_rgb(0_0_0/.45)] motion-safe:animate-drop xl:block">
-          <NavPanel item={opened} opponents={opponents} />
+          <NavPanel item={opened} />
         </div>
       )}
 

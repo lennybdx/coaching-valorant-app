@@ -25,9 +25,9 @@ A side or a result is always written as a word too. Colour alone never carries m
 
 ## Home page and top bar
 - First screen (`MapHero`): the name of the hub in poster type, five agents standing on the chosen map, and the 13 maps under them. Choosing a map changes the scene and the links. When the team has a compo on that map, its own agents stand there. On phones the picture sits above the text, never under it.
-- Then `TeamDesk` (last match, newest strat, best time to play, or the team code), `OpponentBoard` (their weak spots on the minimap), `LearnBand`, `AboutEden`.
+- Then `TeamDesk` (last match, newest strat, best time to play, or the team code), `AboutEden` (built like the first screen: one agent on a map, results under it, then the method), `LearnBand`.
 - The slanted cut comes from the V of the logo (`.slant`): logo, active section, map strip. Nowhere else.
-- In the top bar, a section opens a panel on hover or with its arrow: maps, opponents or topics (`NavPanel`). Its link always works in one click. The bar height is the `--nav` variable; use it for anything sticky.
+- In the top bar, Strategies, Compos, Match notes and Fundamentals open a panel on hover or with its arrow: maps or topics (`NavPanel`). Its link always works in one click. The bar height is the `--nav` variable; use it for anything sticky.
 
 ## Shape and motion
 - Radius 16 for panels, 10 for controls, 7 for chips. Borders separate, no card shadows.

@@ -4,7 +4,6 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { CoachProvider } from "@/components/ui/CoachMode";
 import { ToastProvider } from "@/components/ui/Toast";
-import { opponentFiles } from "@/lib/data/anti-strats";
 
 const display = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "swap" });
 const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -22,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ToastProvider>
           <CoachProvider>
-            <Navbar opponents={opponentFiles} />
+            <Navbar />
             {children}
           </CoachProvider>
         </ToastProvider>

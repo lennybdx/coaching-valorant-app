@@ -8,7 +8,8 @@ import { getAgent, portraitOf } from '@/lib/data/agents';
 import { mapSplash } from '@/lib/data/map-art';
 import { MAPS } from '@/lib/data/maps';
 import { useCompos } from '@/lib/hooks/useCompos';
-import type { NavOpponent } from '@/components/layout/NavPanel';
+
+interface Opponent { name: string; files: { slug: string; map: string }[] }
 
 /** Who stands on each map when the team has saved no compo for it. Scenery, not advice: no name is written. */
 const CAST: Record<string, string[]> = {
@@ -67,7 +68,7 @@ function Figure({ name, place, i, first }: { name: string; place: typeof PLACES[
 }
 
 /** Choose a map on the first screen: the scene changes, and every page of that map is one click away. */
-export function MapHero({ opponents }: { opponents: NavOpponent[] }) {
+export function MapHero({ opponents }: { opponents: Opponent[] }) {
   const [slug, setSlug] = useState(MAPS[0].slug);
   const [layers, setLayers] = useState([MAPS[0].slug]);
   const { compos } = useCompos(); // stays empty while the team space is locked

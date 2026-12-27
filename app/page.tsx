@@ -2,12 +2,9 @@ import Link from 'next/link';
 import { AboutEden } from '@/components/home/AboutEden';
 import { LearnBand } from '@/components/home/LearnBand';
 import { MapHero } from '@/components/home/MapHero';
-import { OpponentBoard } from '@/components/home/OpponentBoard';
 import { TeamDesk } from '@/components/home/TeamDesk';
-import { antiStrats, opponentFiles } from '@/lib/data/anti-strats';
+import { opponentFiles } from '@/lib/data/anti-strats';
 import { NAV } from '@/lib/nav';
-
-const FILES = antiStrats.map(a => ({ slug: a.slug, opponent: a.opponent ?? 'Other', map: a.map, open: a.flaws.open, lines: a.flaws.lines }));
 
 const FOOTER = [
   { title: 'Team space', links: NAV.slice(0, 4) },
@@ -20,9 +17,8 @@ export default function HomePage() {
       <main id="content">
         <MapHero opponents={opponentFiles} />
         <TeamDesk />
-        <OpponentBoard files={FILES} />
-        <LearnBand />
         <AboutEden />
+        <LearnBand />
       </main>
       <footer className="border-t border-line">
         <div className="page grid grid-cols-2 gap-x-8 gap-y-10 py-12 sm:py-16 lg:grid-cols-[2fr_1fr_1fr_1fr]">
