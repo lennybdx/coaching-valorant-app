@@ -345,6 +345,9 @@ const BY_NAME = new Map(AGENTS.map(a => [a.name.toLowerCase(), a]));
 
 export const ROLES: AgentRole[] = ['Duelist', 'Initiator', 'Controller', 'Sentinel'];
 
+/** Full-length art of the agent, on a transparent background. */
+export const portraitOf = (agent: AgentInfo) => agent.icon.replace(/displayicon\.png$/, 'fullportrait.png');
+
 export function getAgent(name: string): AgentInfo | undefined {
   const key = name.toLowerCase();
   return BY_NAME.get(key === 'kj' ? 'killjoy' : key);

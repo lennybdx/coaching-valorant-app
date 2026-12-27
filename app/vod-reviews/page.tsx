@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { VodLibrary, type VodEntry, type VodTeam } from '@/components/vod/VodLibrary';
-import { vodReviews } from '@/lib/data/vod-reviews';
+import { TEAMS } from '@/lib/data/teams';
+import { teamReviews } from '@/lib/data/vod-reviews';
 import type { VodReview } from '@/lib/types';
 
 export const metadata: Metadata = { title: 'VOD reviews', description: 'Round-by-round debriefs of our matches.' };
@@ -17,11 +18,11 @@ function toEntry(v: VodReview): VodEntry {
   };
 }
 
-const teams: VodTeam[] = [
-  { name: 'ROZ', reviews: vodReviews.filter(v => v.team === 'ROZ').map(toEntry) },
-  { name: 'EVERLASTING', reviews: vodReviews.filter(v => !v.tournament && !v.team).map(toEntry) },
-  { name: 'RCS', reviews: vodReviews.filter(v => v.tournament === 'RCS').map(toEntry) },
-];
+const teams: VodTeam[] = TEAMS.map(t => ({
+  name: t.name,
+  slug: t.slug,
+  reviews: teamReviews.filter(v => v.team === t.name).map(toEntry),
+}));
 
 export default function VodReviewsPage() {
   return (

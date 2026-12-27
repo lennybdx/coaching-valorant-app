@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { LockKeyhole, LockKeyholeOpen, Menu, Search, X } from 'lucide-react';
+import { TeamSwitch } from '@/components/layout/TeamSwitch';
 import { useCoach } from '@/components/ui/CoachMode';
 import { NAV } from '@/lib/nav';
 
@@ -14,7 +15,7 @@ function Logo() {
   return (
     <Link href="/" className="flex h-11 shrink-0 items-center gap-2.5 rounded-chip" aria-label="Eden1 Coaching, home">
       <svg viewBox="14 18 72 66" className="h-5 w-auto" aria-hidden><path d="M14 18h26l10 42 10-42h26L50 84Z" fill="#FF4655" /></svg>
-      <span className="title text-lg leading-none">Eden1 <span className="font-semibold text-muted">Coaching</span></span>
+      <span className="title text-lg leading-none">Eden1 <span className="font-semibold text-muted max-[430px]:hidden">Coaching</span></span>
     </Link>
   );
 }
@@ -76,6 +77,7 @@ export function Navbar() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <TeamSwitch />
           <button type="button" onClick={() => setSearch(true)} className="btn btn-sm btn-secondary hidden font-medium text-soft sm:inline-flex">
             <Search size={16} aria-hidden /> Search
             <kbd className="ml-3 rounded border border-edge/60 px-1.5 font-sans text-xs text-muted">/</kbd>

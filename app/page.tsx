@@ -4,14 +4,14 @@ import { AboutEden } from '@/components/home/AboutEden';
 import { antiStrats } from '@/lib/data/anti-strats';
 import { FUNDAMENTALS } from '@/lib/data/fundamentals-nav';
 import { mapSplash } from '@/lib/data/map-art';
-import { MAPS } from '@/lib/data/maps';
-import { vodReviews } from '@/lib/data/vod-reviews';
+import { MAPS, MAP_GRID, mapSpan } from '@/lib/data/maps';
+import { teamReviews } from '@/lib/data/vod-reviews';
 import { plural } from '@/lib/format';
 import { NAV } from '@/lib/nav';
 
 const COUNTS: Record<string, string> = {
   '/anti-strats': plural(antiStrats.length, 'file'),
-  '/vod-reviews': plural(vodReviews.length, 'debrief'),
+  '/vod-reviews': plural(teamReviews.length, 'debrief'),
   '/fundamentals': plural(FUNDAMENTALS.length, 'topic'),
 };
 
@@ -35,11 +35,11 @@ export default function HomePage() {
         <section className="page py-12 sm:py-16">
           <h2 className="title text-3xl">Pick a map</h2>
           <p className="mt-2 text-soft">Its strats, compos and match notes open side by side.</p>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:gap-4">
-            {MAPS.map(m => (
-              <li key={m.slug}>
+          <ul className={`mt-6 ${MAP_GRID}`}>
+            {MAPS.map((m, i) => (
+              <li key={m.slug} className={mapSpan(i)}>
                 <Link href={`/strategies/${m.slug}`} className="group relative flex h-28 items-end overflow-hidden rounded-panel p-3.5 sm:h-36 lg:h-44">
-                  <Image src={mapSplash(m.name)!} alt="" fill sizes="(min-width: 640px) 330px, 50vw" className="object-cover brightness-[.6] transition-[filter,transform] duration-300 group-hover:brightness-[.85] motion-safe:group-hover:scale-[1.04]" />
+                  <Image src={mapSplash(m.name)!} alt="" fill sizes={i < 2 ? '(min-width: 1280px) 520px, 100vw' : '(min-width: 1280px) 260px, (min-width: 768px) 33vw, 50vw'} className="object-cover brightness-[.6] transition-[filter,transform] duration-300 group-hover:brightness-[.85] motion-safe:group-hover:scale-[1.04]" />
                   <span className="title relative text-xl leading-none">{m.name}</span>
                 </Link>
               </li>

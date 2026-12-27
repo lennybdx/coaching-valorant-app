@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from 'react';
-import { verifyTeamCode } from '@/app/actions/verify-team-code';
-import { TEAMS } from '@/lib/data/teams';
+import { openTeam, switchTeam } from '@/app/actions/verify-team-code';
+import { TEAMS, type TeamSlug } from '@/lib/data/teams';
 
 /**
  * Front-side memory of which team codes were entered.
  *
- * The server keeps a single `team_auth` cookie for 7 days, and entering another team's code
- * replaces it. `cookieTeam` mirrors that cookie, so the app never shows one team's pages while
+ * The server answers for one team at a time, the one in its `team_auth` cookie (7 days).
+ * `cookieTeam` mirrors that cookie, so the app never shows one team's pages while
  * the server answers for another.
  */
 const KEY = 'team_access';
@@ -57,13 +57,23 @@ function subscribe(listener: () => void) {
   };
 }
 
-export const teamSlug = (name: string) => name.toLowerCase();
+/** Opens the team this code belongs to. With `only`, the code of another team is refused. */
+export async function unlockTeam(code: string, only?: TeamSlug): Promise<boolean> {
+  const slug = await openTeam(code, only);
+  if (slug) write({ unlocked: { ...read().unlocked, [slug]: Date.now() + WEEK }, cookieTeam: slug });
+  return !!slug;
+}
 
-export async function unlockTeam(name: string, code: string): Promise<boolean> {
-  const ok = await verifyTeamCode(name, code);
+/** Shows another team already opened on this device. False when its code has to be entered again. */
+export async function goToTeam(slug: TeamSlug): Promise<boolean> {
+  const ok = await switchTeam(slug);
+  const { unlocked, cookieTeam } = read();
   if (ok) {
-    const slug = teamSlug(name);
-    write({ unlocked: { ...read().unlocked, [slug]: Date.now() + WEEK }, cookieTeam: slug });
+    write({ unlocked, cookieTeam: slug });
+  } else {
+    const rest = { ...unlocked };
+    delete rest[slug];
+    write({ unlocked: rest, cookieTeam });
   }
   return ok;
 }
@@ -82,9 +92,9 @@ export function useTeamAccess(): Access | null {
 }
 
 /** null while loading, '' when locked, or the team slug. */
-export function useActiveTeam(): string | null {
+export function useActiveTeam(): TeamSlug | '' | null {
   const access = useTeamAccess();
   if (!access) return null;
   const { cookieTeam, unlocked } = access;
-  return TEAMS.some(t => t.slug === cookieTeam) && unlocked[cookieTeam] ? cookieTeam : '';
+  return TEAMS.find(t => t.slug === cookieTeam && unlocked[t.slug])?.slug ?? '';
 }

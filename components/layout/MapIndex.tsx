@@ -7,7 +7,7 @@ import { useCompos } from '@/lib/hooks/useCompos';
 import { useStrategies } from '@/lib/hooks/useStrategies';
 import type { LoadStatus } from '@/lib/hooks/useTeamList';
 import { mapSplash } from '@/lib/data/map-art';
-import { MAPS } from '@/lib/data/maps';
+import { MAPS, MAP_GRID, mapSpan } from '@/lib/data/maps';
 import { plural } from '@/lib/format';
 
 interface ViewProps {
@@ -23,16 +23,16 @@ function MapIndexView({ base, title, intro, status, describe }: ViewProps) {
     <main id="content" className="page py-8 sm:py-10">
       <h1 className="title text-4xl sm:text-5xl">{title}</h1>
       <p className="mt-3 text-[17px] text-soft">{intro}</p>
-      <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+      <ul className={`mt-8 ${MAP_GRID}`}>
         {MAPS.map((map, i) => (
-          <li key={map.slug} className={i === 0 ? 'md:max-xl:col-span-2' : ''}>
+          <li key={map.slug} className={mapSpan(i)}>
             <Link href={`${base}/${map.slug}`} className="group relative flex h-40 flex-col justify-end overflow-hidden rounded-panel p-4 sm:h-52 sm:p-5">
               <Image
                 src={mapSplash(map.name)!}
                 alt=""
                 fill
                 priority={i < 4}
-                sizes={i === 0 ? '(min-width: 1280px) 330px, (min-width: 768px) 66vw, 50vw' : '(min-width: 1280px) 330px, (min-width: 768px) 33vw, 50vw'}
+                sizes={i === 0 ? '(min-width: 1280px) 520px, 100vw' : i === 1 ? '(min-width: 1280px) 520px, (min-width: 768px) 33vw, 50vw' : '(min-width: 1280px) 260px, (min-width: 768px) 33vw, 50vw'}
                 className="object-cover brightness-[.58] transition-[filter,transform] duration-300 group-hover:brightness-[.78] motion-safe:group-hover:scale-[1.03]"
               />
               <span className="title relative text-2xl leading-none sm:text-3xl">{map.name}</span>

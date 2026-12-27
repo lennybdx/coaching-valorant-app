@@ -4,12 +4,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { SearchX } from 'lucide-react';
+import { AgentAvatar } from '@/components/ui/AgentAvatar';
 import { Chip } from '@/components/ui/Segmented';
 import { Empty } from '@/components/ui/States';
+import { getAgent } from '@/lib/data/agents';
 import { mapSplash } from '@/lib/data/map-art';
 import { plural } from '@/lib/format';
 
-export interface AntiStratEntry { slug: string; map: string; opponent: string; sections: number }
+export interface AntiStratEntry { slug: string; map: string; opponent: string; agents: string[] }
 
 /** Grouped by opponent: the first thing known before a match. */
 export function AntiStratLibrary({ entries }: { entries: AntiStratEntry[] }) {
@@ -39,10 +41,15 @@ export function AntiStratLibrary({ entries }: { entries: AntiStratEntry[] }) {
                 const splash = mapSplash(e.map);
                 return (
                   <li key={e.slug}>
-                    <Link href={`/anti-strats/${e.slug}`} aria-label={`${e.opponent} on ${e.map}`} className="group relative flex h-36 flex-col justify-end overflow-hidden rounded-panel bg-panel p-4 sm:h-44">
+                    <Link href={`/anti-strats/${e.slug}`} aria-label={`${e.opponent} on ${e.map}`} className="group relative flex h-40 flex-col justify-end overflow-hidden rounded-panel bg-panel p-3.5 sm:h-52 sm:p-4">
                       {splash && <Image src={splash} alt="" fill sizes="(min-width: 768px) 330px, 50vw" className="object-cover brightness-[.55] transition-[filter,transform] duration-300 group-hover:brightness-[.75] motion-safe:group-hover:scale-[1.03]" />}
                       <span className="title relative text-2xl leading-none">{e.map}</span>
-                      <span className="relative mt-1.5 text-[15px] font-medium">{plural(e.sections, 'topic')}</span>
+                      <span className="relative mt-3 flex gap-1">
+                        {e.agents.map(name => {
+                          const a = getAgent(name);
+                          return a && <AgentAvatar key={name} icon={a.icon} role={a.role} size={40} className="max-sm:!size-[26px]" />;
+                        })}
+                      </span>
                     </Link>
                   </li>
                 );

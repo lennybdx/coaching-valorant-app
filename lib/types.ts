@@ -1,3 +1,20 @@
+// ─── Situation drawn on a minimap ─────────────────────────────────────────────
+
+/** Places are the names of `lib/data/spots.ts`. */
+export interface Scene {
+  /** Opponents: an agent, or a number of players, and where they stand. */
+  them?: [who: string | number, place: string][];
+  us?: [who: string | number, place: string][];
+  /** The flaw: the space to take. */
+  open?: string[];
+  danger?: string[];
+  smoke?: string[];
+  theirMove?: string[][];
+  ourMove?: string[][];
+  /** Only when the picture shows one case among several. */
+  caption?: string;
+}
+
 // ─── VOD Review ───────────────────────────────────────────────────────────────
 
 export type TagType = "nice" | "warn" | "info";
@@ -8,6 +25,7 @@ export interface RoundEntry {
   side: Side;
   tag: { type: TagType; label: string };
   text: string;
+  scene?: Scene;
 }
 
 export interface Phase {
@@ -38,6 +56,7 @@ export interface StratCard {
   color: CardColor;
   label: string;
   heading: string;
+  scene?: Scene;
   text: string;
   agents?: string[];
 }
@@ -56,6 +75,7 @@ export interface BlockSection {
   blocks: {
     accent: AccentColor;
     blockTitle: string;
+    scene?: Scene;
     items: string[];
     agents?: string[];
   }[];
@@ -67,6 +87,8 @@ export interface AntiStrat {
   slug: string;
   map: string;
   opponent?: string;
+  /** What to remember if only one thing is read, with the places to hit. */
+  flaws: { open: string[]; lines: string[] };
   tag: string;
   sections: AntiStratSection[];
 }

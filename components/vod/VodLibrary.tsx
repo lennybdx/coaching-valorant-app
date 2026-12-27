@@ -6,10 +6,11 @@ import { useState } from 'react';
 import { CodeForm } from '@/components/ui/CodeForm';
 import { mapSplash } from '@/lib/data/map-art';
 import { plural } from '@/lib/format';
-import { teamSlug, unlockTeam, useTeamAccess } from '@/lib/team-access';
+import type { TeamSlug } from '@/lib/data/teams';
+import { unlockTeam, useTeamAccess } from '@/lib/team-access';
 
 export interface VodEntry { slug: string; map: string; date?: string; rounds: number; good: number; fix: number }
-export interface VodTeam { name: string; reviews: VodEntry[] }
+export interface VodTeam { name: string; slug: TeamSlug; reviews: VodEntry[] }
 
 export function VodLibrary({ teams }: { teams: VodTeam[] }) {
   const access = useTeamAccess();
@@ -18,7 +19,7 @@ export function VodLibrary({ teams }: { teams: VodTeam[] }) {
   return (
     <div className="mt-8 flex flex-col">
       {teams.map(team => {
-        const open = !!access?.unlocked[teamSlug(team.name)];
+        const open = !!access?.unlocked[team.slug];
         return (
           <section key={team.name} className="grid gap-x-8 gap-y-4 border-t border-line py-7 lg:grid-cols-[220px_minmax(0,1fr)]">
             <div>
@@ -29,27 +30,26 @@ export function VodLibrary({ teams }: { teams: VodTeam[] }) {
             {!access ? <div className="h-11" /> : !open ? (
               asking === team.name ? (
                 <div className="max-w-md">
-                  <CodeForm label={`${team.name} code`} submitLabel="Unlock" autoFocus onSubmit={code => unlockTeam(team.name, code)} />
+                  <CodeForm label={`${team.name} code`} submitLabel="Unlock" autoFocus onSubmit={code => unlockTeam(code, team.slug)} />
                 </div>
               ) : (
                 <button type="button" onClick={() => setAsking(team.name)} className="btn btn-md btn-secondary justify-self-start">Enter the team code</button>
               )
             ) : !team.reviews.length ? (
-              <p className="text-soft">No debrief yet.</p>
+              <p className="text-soft">No debrief yet. The first one will show up here.</p>
             ) : (
-              <ul className="grid gap-x-6 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-3 min-[440px]:grid-cols-2 sm:gap-4 md:grid-cols-3">
                 {team.reviews.map(v => {
                   const splash = mapSplash(v.map);
                   return (
                     <li key={v.slug}>
-                      <Link href={`/vod-reviews/${v.slug}`} className="group flex items-center gap-4 rounded-ctl p-2 transition-colors duration-150 hover:bg-panel">
-                        <span className="relative block h-[68px] w-28 shrink-0 overflow-hidden rounded-ctl bg-raised">
-                          {splash && <Image src={splash} alt="" fill sizes="112px" className="object-cover brightness-75 group-hover:brightness-100" />}
-                        </span>
-                        <span className="min-w-0">
-                          <span className="title block text-lg leading-tight">{v.map}</span>
-                          <span className="mt-0.5 block text-[15px] text-muted">{v.date ? `${v.date}, ` : ''}{plural(v.rounds, 'round')}</span>
-                          <span className="block text-[15px] text-muted"><span className="text-win">{v.good} good</span>, <span className="text-warn">{v.fix} to fix</span></span>
+                      <Link href={`/vod-reviews/${v.slug}`} className="group relative flex h-44 flex-col justify-end overflow-hidden rounded-panel bg-panel p-3.5 sm:h-52 sm:p-4">
+                        {splash && <Image src={splash} alt="" fill sizes="(min-width: 768px) 330px, (min-width: 440px) 50vw, 100vw" className="object-cover brightness-[.5] transition-[filter,transform] duration-300 group-hover:brightness-[.7] motion-safe:group-hover:scale-[1.03]" />}
+                        <span className="title relative text-2xl leading-none">{v.map}</span>
+                        <span className="relative mt-1.5 text-[15px] font-medium">{v.date ? `${v.date}, ` : ''}{plural(v.rounds, 'round')}</span>
+                        <span className="relative mt-3 flex flex-wrap gap-1.5 text-sm font-semibold">
+                          <span className="rounded-chip bg-ground/85 px-2 py-0.5 text-warn">{v.fix} to fix</span>
+                          <span className="rounded-chip bg-ground/85 px-2 py-0.5 text-win">{v.good} good</span>
                         </span>
                       </Link>
                     </li>

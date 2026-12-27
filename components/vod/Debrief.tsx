@@ -2,7 +2,10 @@
 
 import { useMemo, useState } from 'react';
 import { Reader } from '@/components/reader/Reader';
+import { SituationMap } from '@/components/situation/SituationMap';
+import { AgentAvatar } from '@/components/ui/AgentAvatar';
 import { Segmented } from '@/components/ui/Segmented';
+import { AGENTS } from '@/lib/data/agents';
 import { SIDE_LABEL } from '@/lib/format';
 import type { Phase, TagType } from '@/lib/types';
 
@@ -14,8 +17,29 @@ const TONE: Record<TagType, { text: string; chip: string }> = {
 
 type Filter = 'all' | TagType;
 
+/** The agents a comment names, in the order it names them. */
+function mentioned(text: string) {
+  return AGENTS
+    .map(a => ({ agent: a, at: text.search(new RegExp(`\\b${a.name === 'Killjoy' ? '(?:Killjoy|KJ)' : a.name.replace('/', '.')}\\b`)) }))
+    .filter(m => m.at >= 0)
+    .sort((a, b) => a.at - b.at)
+    .map(m => m.agent);
+}
+
+function Mentioned({ text }: { text: string }) {
+  const agents = mentioned(text);
+  if (!agents.length) return null;
+  return (
+    <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+      {agents.map(a => (
+        <li key={a.name} className="flex items-center gap-2.5 font-medium text-soft"><AgentAvatar icon={a.icon} role={a.role} size={40} />{a.name}</li>
+      ))}
+    </ul>
+  );
+}
+
 /** A debrief: general notes of each side, then the rounds, filterable by what they teach. */
-export function Debrief({ phases }: { phases: Phase[] }) {
+export function Debrief({ map, phases }: { map: string; phases: Phase[] }) {
   const [filter, setFilter] = useState<Filter>('all');
   const rounds = phases.flatMap(p => p.rounds);
   const count = (t: TagType) => rounds.filter(r => r.tag.type === t).length;
@@ -60,9 +84,13 @@ export function Debrief({ phases }: { phases: Phase[] }) {
                 {shown.map(r => (
                   <li key={r.number} className="grid grid-cols-[52px_minmax(0,1fr)] gap-x-4 py-5 sm:grid-cols-[72px_minmax(0,1fr)]">
                     <span className={`score text-4xl leading-none sm:text-5xl ${TONE[r.tag.type].text}`}><span className="sr-only">Round </span>{r.number}</span>
-                    <div>
-                      <span className={`inline-flex min-h-6 items-center rounded-chip px-2 py-0.5 text-sm font-semibold ${TONE[r.tag.type].chip}`}>{r.tag.label}</span>
-                      <p className="mt-2 max-w-read leading-relaxed text-soft">{r.text}</p>
+                    <div className={r.scene ? 'grid gap-x-8 gap-y-4 md:grid-cols-[minmax(0,1fr)_300px]' : ''}>
+                      <div>
+                        <span className={`inline-flex min-h-6 items-center rounded-chip px-2 py-0.5 text-sm font-semibold ${TONE[r.tag.type].chip}`}>{r.tag.label}</span>
+                        <p className="mt-2 max-w-read leading-relaxed text-soft">{r.text}</p>
+                        <Mentioned text={r.text} />
+                      </div>
+                      {r.scene && <SituationMap map={map} scene={r.scene} openLabel="Go here" />}
                     </div>
                   </li>
                 ))}

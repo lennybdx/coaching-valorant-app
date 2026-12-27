@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DocHeader } from '@/components/reader/DocHeader';
 import { Debrief } from '@/components/vod/Debrief';
-import { getVodReview, vodReviews } from '@/lib/data/vod-reviews';
+import { getVodReview, teamReviews } from '@/lib/data/vod-reviews';
 import { plural } from '@/lib/format';
 
 interface Props { params: { slug: string } }
 
 export function generateStaticParams() {
-  return vodReviews.map(v => ({ slug: v.slug }));
+  return teamReviews.map(v => ({ slug: v.slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {
@@ -30,7 +30,7 @@ export default function VodReviewPage({ params }: Props) {
         backHref="/vod-reviews"
         backLabel="VOD reviews"
       />
-      <Debrief phases={vod.phases} />
+      <Debrief map={vod.map} phases={vod.phases} />
     </main>
   );
 }

@@ -2,6 +2,11 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Confirm } from '@/components/ui/Confirm';
 
+let guard: ((go: () => void) => void) | null = null;
+
+/** For what leaves the page without being a link of it, like changing team: asks first if something is not saved. */
+export const leaveSafely = (go: () => void) => (guard ? guard(go) : go());
+
 /**
  * While `dirty`, following a link of the page opens a dialog first.
  * Render `dialog`, and wrap the other ways out in `run`. Closing the tab can only use the browser's own message.
@@ -21,9 +26,12 @@ export function useLeaveGuard(dirty: boolean, onLeave?: () => void) {
       const href = link.pathname + link.search + link.hash;
       setLeaving({ go: () => router.push(href) });
     };
+    const ask = (go: () => void) => setLeaving({ go });
+    guard = ask;
     window.addEventListener('beforeunload', unload);
     document.addEventListener('click', click, true);
     return () => {
+      if (guard === ask) guard = null;
       window.removeEventListener('beforeunload', unload);
       document.removeEventListener('click', click, true);
     };

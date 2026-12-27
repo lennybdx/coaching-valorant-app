@@ -21,6 +21,11 @@ export function mapSplash(name: string): string | null {
   return id ? `https://media.valorant-api.com/maps/${id}/splash.png` : null;
 }
 
+export function mapMinimap(name: string): string | null {
+  const id = UUID[name.toLowerCase()];
+  return id ? `https://media.valorant-api.com/maps/${id}/displayicon.png` : null;
+}
+
 /** Same-origin copy of a remote image. Canvas needs it: cross-origin pixels would block the PNG export. */
 export function proxied(url: string, width: 64 | 96 | 128 | 384 | 640 | 1080): string {
   return `/_next/image?url=${encodeURIComponent(url)}&w=${width}&q=75`;

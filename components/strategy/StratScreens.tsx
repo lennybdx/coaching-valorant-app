@@ -15,6 +15,7 @@ import { getAgent } from '@/lib/data/agents';
 import type { ValorantMap } from '@/lib/data/maps';
 import { shortDate } from '@/lib/format';
 import { useStrategies } from '@/lib/hooks/useStrategies';
+import { useActiveTeam } from '@/lib/team-access';
 import { clearDraft, type StratDraft } from './draft';
 import { castOf } from './shapes';
 
@@ -137,6 +138,12 @@ export function StratView({ map, id }: { map: ValorantMap; id: string }) {
   );
 }
 
+/** A drawing in progress belongs to its team. ROZ keeps the key it had before there were several teams. */
+function useDraftKey(key: string) {
+  const team = useActiveTeam();
+  return team === 'roz' ? key : `${team}/${key}`;
+}
+
 /** Waits for the save before leaving, so the next page always shows it. */
 function useSave(draftKey: string, action: (draft: StratDraft) => Promise<string>) {
   const router = useRouter();
@@ -162,7 +169,7 @@ function useSave(draftKey: string, action: (draft: StratDraft) => Promise<string
 
 export function StratCreate({ map }: { map: ValorantMap }) {
   const { status, add } = useStrategies(map.slug);
-  const draftKey = `${map.slug}/new`;
+  const draftKey = useDraftKey(`${map.slug}/new`);
   const { saving, save } = useSave(draftKey, async draft => {
     const created = await add({ ...draft, mapSlug: map.slug, mapName: map.name });
     return `/strategies/${map.slug}/${created.id}`;
@@ -178,7 +185,7 @@ export function StratEdit({ map, id }: { map: ValorantMap; id: string }) {
   useEffect(() => {
     if (strat) setInitial(prev => prev ?? { name: strat.name, side: strat.side, shapes: strat.shapes, tags: strat.tags });
   }, [strat]);
-  const draftKey = `${map.slug}/${id}`;
+  const draftKey = useDraftKey(`${map.slug}/${id}`);
   const { saving, save } = useSave(draftKey, async draft => {
     await update(id, draft);
     return `/strategies/${map.slug}/${id}`;

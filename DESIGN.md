@@ -30,11 +30,13 @@ A side or a result is always written as a word too. Colour alone never carries m
 Monospace labels, `// comment` kickers, letter-spaced capitals, coloured bars on card edges, emoji icons, neon yellow, outline text.
 
 ## Behaviour worth knowing
+- Teams are listed in `lib/data/teams.ts`, and each needs a `CODE_<SLUG>` variable on the host. The code entered decides the team, and `TeamSwitch` in the top bar goes from one to another. Strategies, compos, match notes and planning belong to one team; anti-strats are shared.
 - `TeamGate` asks for the team code in place, so a shared link opens the right page after unlocking. It remembers the team for 7 days, like the server cookie.
 - The admin code is asked once per tab ("Coach mode"), not at each action. Deletions always ask for confirmation.
 - The server checks it too: the right code opens a signed 12 hour cookie (`lib/admin-session.ts`), and without it every write answers 403. Players save their own availability without it.
 - No native `alert`, `confirm` or `prompt`: use `Dialog` or `Confirm`. Only closing the tab shows the browser's own message, which cannot be replaced.
 - Strat editor: clicking a drawing selects it, and `SelectionBar` holds everything that can be changed on it. A strat can have several steps (`step` on each shape, absent for the first one). The drawing in progress is kept in `localStorage`.
 - Fundamentals shows one topic at a time. Content is keyed by topic id in `app/fundamentals/page.tsx`, the order and the one-line idea live in `lib/data/fundamentals-nav.ts`.
+- Anti-strats and debriefs show their text on the minimap (`SituationMap`): a `scene` next to the text, with places named in `lib/data/spots.ts`. Green is where to hit, red is them or a danger, white is us. The picture never says more than the text.
 - Strat coordinates are stored in a 680 × 680 space. The canvas scales, the data does not change.
 - Canvas images go through `/_next/image` so the PNG export is never blocked by the browser.
